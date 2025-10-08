@@ -1,0 +1,31 @@
+services:
+  web:
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - mode: ingress
+        target: 8000
+        published: 8000
+    environment:
+      - DJANGO_SECRET_KEY
+      - DB_NAME
+      - DB_USER
+      - DB_PASSWORD
+      - DB_HOST
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+  
+  db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_DATABASE=busspot_db
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=Harish@2003
+      - MYSQL_ROOT_PASSWORD=Harish@2003
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

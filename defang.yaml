@@ -1,0 +1,20 @@
+name: busspot
+runtime: python
+
+build:
+  commands:
+    - pip install -r requirements.txt
+    - python manage.py collectstatic --noinput
+
+start:
+  command: gunicorn busspot.wsgi:application --bind 0.0.0.0:${PORT}
+
+env:
+  DEBUG: "False"
+  SECRET_KEY: "change-this-secret"
+  ALLOWED_HOSTS: ".defang.dev"
+  PORT: "8000"
+
+network:
+  ports:
+    - 8000

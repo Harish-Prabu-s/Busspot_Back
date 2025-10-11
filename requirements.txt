@@ -3,3 +3,4 @@ pymysql
 uwsgi
 gunicorn
 flask
+python-dotenv

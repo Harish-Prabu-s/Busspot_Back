@@ -100,9 +100,9 @@ DATABASES = {
     }
 }
 # CORS configuration
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-]
+# CORS_ALLOWED_ORIGINS = [
+#     "http://localhost:3000",
+# ]
 CORS_ALLOW_ALL_ORIGINS = True
 
 # Password validation
@@ -122,6 +122,8 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+AUTH_USER_MODEL = "api.User"
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
@@ -146,5 +148,5 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",               # for local React dev
-    "https://your-frontend.vercel.app",   # replace with your deployed React URL
+    "https://bus-booking-system-sigma.vercel.app",   # replace with your deployed React URL
 ]
